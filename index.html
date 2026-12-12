@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<script>
+  (function () {
+    var GA_ID = 'G-J4V6YMPWGW'; // プロパティ559731827のストリーム「今年の1本カード」(16485822877)
+    var isLocalDev = ['localhost', '127.0.0.1', ''].includes(location.hostname);
+    if (isLocalDev || !GA_ID) return;
+    try { if (/[?&]no_ga=0/.test(location.search)) localStorage.removeItem('no_ga'); if (/[?&]no_ga=1/.test(location.search)) localStorage.setItem('no_ga', '1'); if (localStorage.getItem('no_ga') === '1') return; } catch (e) {}
+    var s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date());
+    gtag('config', GA_ID);
+  })();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>今年の1本カード | 今年いちばんのアニメを1枚の画像に</title>
+<meta name="description" content="今年観たアニメの「いちばんの1本」と一言を入れると、星空のカード画像(1080×1350)になる無料ツール。登録不要、入力した文字は端末の中だけで処理します。">
+<link rel="canonical" href="https://uuhai0625.github.io/kotoshi-no-1/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:title" content="今年の1本カード">
+<meta property="og:description" content="今年いちばんのアニメを、星空のカード1枚に。登録不要・無料。">
+<meta property="og:url" content="https://uuhai0625.github.io/kotoshi-no-1/">
+<meta property="og:image" content="https://uuhai0625.github.io/kotoshi-no-1/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="今年の1本カード。星空の背景に題名と「登録不要・無料」">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"今年の1本カード","url":"https://uuhai0625.github.io/kotoshi-no-1/","description":"今年いちばんのアニメを星空のカード画像にする無料ツール。登録不要。","applicationCategory":"UtilitiesApplication","operatingSystem":"Web","inLanguage":"ja","dateModified":"2026-12-13","offers":{"@type":"Offer","price":"0","priceCurrency":"JPY"},"author":{"@type":"Person","name":"uuhai0625","url":"https://uuhai0625.github.io/"}}</script>
+<style>
+  :root { --bg: #0b1030; --panel: #151c45; --line: #6470b0; --text: #f3f4ff; --muted: #b9c0e8; --accent: #ffd98a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; line-height: 1.7; }
+  a { color: var(--accent); }
+  header, main, .about, footer { max-width: 1000px; margin: 0 auto; padding: 16px; }
+  h1 { margin: 8px 0 0; font-size: 26px; }
+  header p { margin: 4px 0 0; color: var(--muted); }
+  main { display: grid; gap: 20px; }
+  @media (min-width: 860px) {
+    main { grid-template-columns: 1fr 400px; grid-template-rows: auto 1fr; align-items: start; }
+    .preview { grid-column: 2; grid-row: 1; }
+    .inputs { grid-column: 1; grid-row: 1 / span 2; }
+    .actions { grid-column: 2; grid-row: 2; }
+    main #canvas { width: 100%; max-height: none; }
+  }
+  .panel { background: var(--panel); border-radius: 14px; padding: 18px; min-width: 0; }
+  fieldset { border: 0; margin: 0 0 16px; padding: 0; min-width: 0; }
+  legend, .field label { display: block; font-size: 14px; color: var(--muted); padding: 0; margin-bottom: 4px; }
+  .field { margin-bottom: 14px; }
+  input[type=text] { width: 100%; min-height: 46px; padding: 8px 12px; font: inherit; font-size: 16px; color: var(--text); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+  .modes { display: flex; gap: 8px; }
+  .modes label { flex: 1; display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 46px; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+  .modes label:has(:checked) { border-color: var(--accent); color: var(--accent); }
+  .modes input { accent-color: var(--accent); }
+  #result img { display: block; width: 100%; height: auto; border-radius: 12px; }
+  #canvas { display: block; width: auto; max-width: 100%; max-height: 42vh; margin: 0 auto; border-radius: 12px; }
+  .buttons { display: grid; gap: 10px; margin-top: 14px; }
+  button, .btn { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 8px 14px; font: inherit; font-weight: bold; border-radius: 10px; border: 1px solid var(--accent); background: var(--accent); color: #23200f; cursor: pointer; text-decoration: none; }
+  .btn.sub { background: transparent; color: var(--accent); }
+  :focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .error { color: #ffb4a8; font-size: 14px; margin: 4px 0 0; }
+  .hint { font-size: 14px; color: var(--muted); margin: 0; }
+  #status { min-height: 1.7em; margin: 8px 0 0; font-size: 14px; }
+  .about, footer { font-size: 14px; color: var(--muted); }
+  .about h2 { font-size: 17px; color: var(--text); margin: 8px 0; }
+  .about ul { padding-left: 1.3em; margin: 6px 0; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="h1">今年の1本カード</h1>
+  <p id="lead">今年いちばんのアニメを、星空のカード1枚に。登録不要・無料。</p>
+</header>
+<main>
+  <section class="panel preview" aria-label="できあがり">
+    <canvas id="canvas" width="1080" height="1350" role="img" aria-label="カードの見本"></canvas>
+  </section>
+  <section class="panel inputs" aria-label="カードの中身">
+    <fieldset>
+      <legend>何本にする?</legend>
+      <div class="modes">
+        <label><input type="radio" name="mode" value="1" checked><span data-unit="1"></span></label>
+        <label><input type="radio" name="mode" value="3"><span data-unit="3"></span></label>
+        <label><input type="radio" name="mode" value="9"><span data-unit="9"></span></label>
+      </div>
+    </fieldset>
+    <div id="titles"></div>
+    <div class="field"><label for="comment">一言(40字まで・なくてもOK)</label><input type="text" id="comment" maxlength="40" autocomplete="off"></div>
+    <div class="field"><label for="next" id="nextLabel"></label><input type="text" id="next" maxlength="40" autocomplete="off"></div>
+  </section>
+  <section class="panel actions" aria-label="保存と投稿">
+    <div class="buttons">
+      <button type="button" id="save">画像を保存する</button>
+      <p class="hint" id="shareHint">先に画像を保存して、投稿に付けてください(Xが新しいタブで開きます)。</p>
+      <a class="btn sub" id="share" target="_blank" rel="noopener" aria-describedby="shareHint">Xに投稿する文を開く</a>
+    </div>
+    <p id="status" role="status"></p>
+    <div id="result" hidden><p>保存できない時は、下の画像を長押し(右クリック)で保存してください。それでもだめなら、アプリのメニューから「ブラウザで開く」を選び、SafariかChromeで作り直してください。</p><img alt=""></div>
+  </section>
+</main>
+<section class="about" aria-labelledby="about-title">
+  <h2 id="about-title">データの扱いについて</h2>
+  <ul>
+    <li>入力した文字は、あなたの端末の中だけで画像にします。こちらでは保存も受け取りもしません。ページを閉じると消えます。</li>
+    <li>「Xに投稿する文」には、入力した文字は入りません。画像は自分で付けてください。</li>
+    <li>アクセス解析(Google Analytics)のため、見たページのURL・参照元・端末やブラウザの種類・おおよその地域・Cookieの識別子・画像を作った・保存(共有)した回数・スクロールや外部リンクのクリックなどのページ上の操作がGoogle LLCに送られます。目的は利用状況の把握です。入力した文字は送りません。(<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Googleによるデータの使用</a>/<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">計測を止めるアドオン</a>)</li>
+  </ul>
+  <h2>使う時の決まり</h2>
+  <ul>
+    <li>できた画像は、SNSの投稿などに自由に使えます。書いた内容と投稿は、使う人の責任でお願いします。</li>
+    <li>個人が作った非公式のツールです。作品の権利者や配信サービスとは関係ありません。作品の画像・ロゴは使っていません。</li>
+    <li>背景の星空は、プログラムで描いた絵です。</li>
+  </ul>
+</section>
+<footer>
+  <p>作っている人: ウーハイ(個人開発)/不具合・ご質問は<a href="https://x.com/uuhai0625" target="_blank" rel="noopener">X(@uuhai0625)</a>へ/<a href="https://uuhai0625.github.io/" target="_blank" rel="noopener">ほかのツール</a><br><a href="#about-title">データの扱いについて</a>/更新日: 2026-12-13</p>
+</footer>
+<script>
+(function () {
+  'use strict';
+  // 12/10の問いの結果(表示1,141)で「今年の1本」に決めた
+  var T = { unit: '本', head: '今年の', name: '作品名', next: '正月に原作で読む1本', sample: '作品名がここに', comment: '最終話のあと、しばらく動けなかった。', lead: '今年いちばんのアニメを、星空のカード1枚に。登録不要・無料。' };
+  var URL_PUBLIC = 'https://uuhai0625.github.io/kotoshi-no-1/';
+  var W = 1080, H = 1350;
+  var FONT = '"Hiragino Sans","Yu Gothic","Noto Sans JP",sans-serif';
+  var $ = function (id) { return document.getElementById(id); };
+  var canvas = $('canvas'), ctx = canvas.getContext('2d');
+
+  $('h1').textContent = T.head + '1' + T.unit + 'カード';
+  $('lead').textContent = T.lead;
+  $('nextLabel').textContent = T.next + '(40字まで・なくてもOK)';
+  document.querySelectorAll('[data-unit]').forEach(function (el) { el.textContent = el.dataset.unit + T.unit; });
+  for (var i = 1; i <= 9; i++) {
+    var div = document.createElement('div');
+    div.className = 'field';
+    div.innerHTML = '<label for="t' + i + '"></label><input type="text" id="t' + i + '" maxlength="40" autocomplete="off">' + (i === 1 ? '<p class="error" id="err" hidden></p>' : '');
+    $('titles').appendChild(div);
+  }
+  $('share').href = 'https://x.com/intent/post?text=' + encodeURIComponent(T.head + '1' + T.unit + 'カードを作りました') + '&url=' + encodeURIComponent(URL_PUBLIC);
+
+  function mode() { return +document.querySelector('[name=mode]:checked').value; }
+  function clean(v) { return v.replace(/\s+/g, ' ').trim(); }
+  function values() {
+    var list = [];
+    for (var i = 1; i <= mode(); i++) list.push(clean($('t' + i).value));
+    return { list: list, filled: list.some(Boolean), comment: clean($('comment').value), next: clean($('next').value) };
+  }
+
+  // 背景はいつも同じ星空(種を固定)。1回だけ描いて使い回す
+  var sky = document.createElement('canvas');
+  sky.width = W; sky.height = H;
+  (function () {
+    var c = sky.getContext('2d'), seed = 2026;
+    function rnd() { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; }
+    var g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#070b26'); g.addColorStop(0.55, '#1c2363'); g.addColorStop(0.85, '#4a3b82'); g.addColorStop(1, '#8a5b8e');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    for (var i = 0; i < 420; i++) {
+      c.globalAlpha = 0.25 + rnd() * 0.65;
+      c.fillStyle = rnd() < 0.15 ? '#ffe3b0' : '#ffffff';
+      c.beginPath(); c.arc(rnd() * W, rnd() * H * 0.92, 0.6 + rnd() * rnd() * 3, 0, 7); c.fill();
+    }
+    c.globalAlpha = 0.9; c.lineWidth = 3;
+    var t = c.createLinearGradient(700, 90, 930, 200);
+    t.addColorStop(0, 'rgba(255,255,255,0)'); t.addColorStop(1, '#fff');
+    c.strokeStyle = t; c.beginPath(); c.moveTo(700, 90); c.lineTo(930, 200); c.stroke();
+    c.globalAlpha = 1; c.fillStyle = '#0a0d26'; c.beginPath(); c.moveTo(0, H);
+    c.lineTo(0, 1230); c.bezierCurveTo(250, 1170, 420, 1270, 620, 1225); c.bezierCurveTo(800, 1185, 930, 1240, W, 1205);
+    c.lineTo(W, H); c.fill();
+  })();
+
+  var seg = window.Intl && Intl.Segmenter ? new Intl.Segmenter('ja', { granularity: 'grapheme' }) : null;
+  function chars(s) { return seg ? Array.from(seg.segment(s), function (x) { return x.segment; }) : Array.from(s); }
+  // 英数字の続きは1かたまりで折る(枠より長い時だけ字で折る)
+  function wrap(text, width) {
+    var lines = [], line = '';
+    function fits(x) { return ctx.measureText(x).width <= width; }
+    (text.match(/[A-Za-z0-9'’&.,:+-]+|[^A-Za-z0-9'’&.,:+-]+/g) || []).forEach(function (part) {
+      (/^[A-Za-z0-9]/.test(part) && fits(part) ? [part] : chars(part)).forEach(function (ch) {
+        var hang = /^[、。!?！？」』)）ー〜…]$/.test(ch) && fits(line);
+        if (line && !fits(line + ch) && !hang) { lines.push(line.trim()); line = ch === ' ' ? '' : ch; }
+        else line += ch;
+      });
+    });
+    if (line.trim()) lines.push(line.trim());
+    return lines;
+  }
+  // 行数が増えない範囲で幅をせばめて、最後の行に1文字だけ残るのを防ぐ
+  function balance(s, width) {
+    var lines = wrap(s, width), n = lines.length;
+    for (var w = width - 10; w > width / 2; w -= 10) {
+      var next = wrap(s, w);
+      if (next.length > n) break;
+      lines = next;
+    }
+    return lines;
+  }
+  // 枠に収まるまで文字を小さくして、中央に書く
+  function text(s, x, y, w, h, max, min, color, weight) {
+    var size = max, lines;
+    for (;;) {
+      ctx.font = weight + ' ' + size + 'px ' + FONT;
+      lines = wrap(s, w - size);
+      if (lines.length * size * 1.35 <= h || size <= min) break;
+      size -= 2;
+    }
+    lines = balance(s, w - size);
+    ctx.fillStyle = color; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    lines.forEach(function (l, i) { ctx.fillText(l, x + w / 2, y + h / 2 + (i - (lines.length - 1) / 2) * size * 1.35, w); });
+  }
+  function box(x, y, w, h) {
+    ctx.fillStyle = 'rgba(8,11,40,0.55)'; ctx.strokeStyle = 'rgba(255,255,255,0.28)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.rect(x, y, w, h); ctx.fill(); ctx.stroke();
+  }
+  function draw() {
+    var v = values(), n = mode(), sample = !v.filled;
+    var list = sample ? v.list.map(function () { return T.sample; }) : v.list;
+    var comment = v.comment || (sample ? T.comment : '');
+    ctx.drawImage(sky, 0, 0);
+    text('2026', 90, 80, 900, 50, 40, 40, '#ffd98a', 'bold');
+    text(T.head + n + T.unit, 90, 135, 900, 90, 72, 72, '#ffffff', 'bold');
+    if (n === 1) {
+      box(90, 290, 900, 430);
+      text(list[0], 120, 310, 840, 390, 100, 40, '#ffffff', 'bold');
+    } else if (n === 3) {
+      list.forEach(function (t, i) { box(90, 280 + i * 155, 900, 135); text(t, 120, 285 + i * 155, 840, 125, 56, 28, '#ffffff', 'bold'); });
+    } else {
+      list.forEach(function (t, i) { var x = 60 + (i % 3) * 325, y = 265 + Math.floor(i / 3) * 170; box(x, y, 310, 155); text(t, x + 8, y + 5, 294, 145, 38, 26, '#ffffff', 'bold'); });
+    }
+    if (comment) text(comment, 90, 790, 900, 150, 46, 30, '#f3f4ff', 'normal');
+    if (v.next) {
+      text(T.next, 90, 975, 900, 40, 30, 30, '#ffd98a', 'bold');
+      text(v.next, 90, 1020, 900, 130, 48, 30, '#ffffff', 'bold');
+    }
+    if (sample) text('見本', 880, 90, 130, 50, 34, 34, '#ffd98a', 'bold');
+    text('作品の公式とは関係ない非公式のカードです', 60, 1235, 960, 40, 28, 28, '#d5d9f5', 'normal');
+    text('今年の1' + T.unit + 'カード ・ uuhai0625.github.io/kotoshi-no-1', 60, 1280, 960, 45, 30, 30, '#d5d9f5', 'normal');
+    canvas.setAttribute('aria-label', sample ? 'カードの見本' : 'カード: ' + T.head + n + T.unit + '、' + list.filter(Boolean).join('、') + (comment ? '、' + comment : '') + (v.next ? '、' + T.next + ' ' + v.next : ''));
+  }
+  function key() { return JSON.stringify([mode(), values()]); }
+  var drawnKey = '', madeKey = '', shownUrl = '';
+  function update() {
+    var k = key();
+    if (k === drawnKey) return; // IMEの確定など、中身が同じなら何もしない
+    drawnKey = k;
+    var n = mode();
+    for (var i = 1; i <= 9; i++) {
+      var f = $('t' + i);
+      f.parentNode.hidden = i > n;
+      f.previousElementSibling.textContent = (n === 1 ? T.name : T.name + ' ' + i) + '(40字まで)';
+    }
+    hideResult();
+    $('status').textContent = '';
+    $('err').hidden = true;
+    $('t1').removeAttribute('aria-invalid');
+    $('t1').removeAttribute('aria-describedby');
+    draw();
+  }
+  function hideResult() {
+    $('result').hidden = true;
+    if (shownUrl) { URL.revokeObjectURL(shownUrl); shownUrl = ''; $('result').querySelector('img').removeAttribute('src'); }
+  }
+  // 入力した文字は送らない
+  function track(name, params) { if (window.gtag) gtag('event', name, params || {}); }
+  $('save').addEventListener('click', function () {
+    if (document.activeElement && document.activeElement !== this) document.activeElement.blur(); // IMEの変換中なら確定させる
+    update();
+    if (!values().filled) {
+      $('err').textContent = T.name + 'を1つ入れてください。';
+      $('err').hidden = false;
+      $('t1').setAttribute('aria-invalid', 'true');
+      $('t1').setAttribute('aria-describedby', 'err');
+      $('t1').focus();
+      return;
+    }
+    var btn = this, k = key();
+    btn.disabled = true;
+    canvas.toBlob(function (blob) {
+      if (!blob) { btn.disabled = false; $('status').textContent = '画像を作れませんでした。もう一度お試しください。'; return; }
+      if (k !== madeKey) { madeKey = k; track('card_make'); } // 同じカードの押し直しは数えない
+      var name = 'kotoshi-no-1.png';
+      hideResult();
+      shownUrl = URL.createObjectURL(blob);
+      $('result').querySelector('img').src = shownUrl;
+      $('result').querySelector('img').alt = canvas.getAttribute('aria-label');
+      $('result').hidden = false;
+      var file = new File([blob], name, { type: 'image/png' });
+      if (matchMedia('(pointer: coarse)').matches && navigator.canShare && navigator.canShare({ files: [file] })) {
+        navigator.share({ files: [file] }).then(function () {
+          track('card_save', { method: 'share' });
+          $('status').textContent = '共有しました。';
+        }, function () {
+          $('status').textContent = 'まだ保存していません。下の画像を長押しでも保存できます。';
+        }).then(function () { btn.disabled = false; });
+        return;
+      }
+      var a = document.createElement('a');
+      a.href = shownUrl; a.download = name;
+      document.body.appendChild(a); a.click(); a.remove();
+      track('card_save', { method: 'download' });
+      $('status').textContent = '画像のダウンロードを始めました(' + name + ')。';
+      btn.disabled = false;
+    }, 'image/png');
+  });
+  document.querySelectorAll('input').forEach(function (el) { el.addEventListener(el.type === 'radio' ? 'change' : 'input', update); });
+  window.addEventListener('pageshow', update); // 戻る・再読み込みで本数が復元された時に合わせる
+  update();
+})();
+</script>
+</body>
+</html>
